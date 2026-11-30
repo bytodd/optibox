@@ -147,8 +147,12 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20">
         <!-- Logo -->
-        <a href="#" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emeraldDeep to-emeraldRich text-cream flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+        <a href="#" id="site-logo-link" class="flex items-center gap-3 group">
+          <!-- Özel Logo Görseli (logo tanımlandığında görünür) -->
+          <img id="header-logo-img" src="" alt="OptiBox Logo" class="hidden w-auto object-contain transition-transform group-hover:scale-105" style="height: 44px;" />
+
+          <!-- Varsayılan SVG İkon (logo yoksa görünür) -->
+          <div id="header-logo-fallback" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emeraldDeep to-emeraldRich text-cream flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="18" height="18" rx="3.5"></rect>
               <line x1="3" y1="9" x2="21" y2="9"></line>
@@ -157,7 +161,9 @@
               <line x1="9.5" y1="6" x2="14.5" y2="6" stroke="#f59e0b" stroke-width="2.2"></line>
             </svg>
           </div>
-          <div class="flex flex-col">
+
+          <!-- Marka Metni (logoda yazı varsa panelden gizlenebilir) -->
+          <div id="header-logo-text" class="flex flex-col">
             <span class="font-display font-extrabold text-xl tracking-tight leading-none text-emeraldDeep">OptiBox</span>
             <span class="text-[11px] font-semibold tracking-[0.14em] text-cognac mt-0.5">optibox.com.tr</span>
           </div>
@@ -492,8 +498,11 @@
     </div>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
       <div class="flex items-center gap-2.5">
-        <span class="font-display font-bold text-base text-white">OptiBox</span>
-        <span class="text-cream/50">· optibox.com.tr</span>
+        <img id="footer-logo-img" src="" alt="OptiBox Logo" class="hidden h-8 w-auto object-contain" />
+        <div id="footer-logo-text" class="flex items-center gap-2.5">
+          <span class="font-display font-bold text-base text-white">OptiBox</span>
+          <span class="text-cream/50">· optibox.com.tr</span>
+        </div>
       </div>
       <div class="flex items-center gap-5">
         <a id="footer-ig-link" href="#" target="_blank" rel="noopener noreferrer" class="text-cream/75 hover:text-amber-300 transition-colors">Instagram</a>
@@ -782,6 +791,25 @@
 
       <!-- 6. SEKME: İLETİŞİM (Sadece Admin) -->
       <div id="panel-tab-iletisim" class="admin-tab-panel hidden space-y-3.5">
+        <!-- Logo Ayarları -->
+        <div class="p-3.5 rounded-2xl bg-cream border border-creamLine space-y-3">
+          <div class="text-[11px] font-bold uppercase text-emeraldDeep">Site Logosu</div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-muted mb-1">Logo Dosya Adı veya URL</label>
+            <input id="logo-gorsel-input" type="text" placeholder="logo.png (boşsa varsayılan ikon görünür)" class="w-full px-3 py-2 rounded-xl bg-white border border-creamLine text-xs" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 items-center">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-muted mb-1">Logo Yüksekliği (px)</label>
+              <input id="logo-yukseklik-input" type="number" min="24" max="80" value="44" class="w-full px-3 py-2 rounded-xl bg-white border border-creamLine text-xs" />
+            </div>
+            <label class="flex items-center gap-2 text-xs font-semibold text-anthracite pt-4 cursor-pointer select-none">
+              <input id="logo-yazi-goster-input" type="checkbox" checked class="w-4 h-4 accent-emeraldDeep rounded" />
+              <span>Yanında yazı göster</span>
+            </label>
+          </div>
+        </div>
+
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[11px] font-bold uppercase text-muted mb-1">Telefon</label>
@@ -851,14 +879,19 @@
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
     /* =========================================================================
-       0. SUNUCU TABANLI OTURUM AYARI (Şifreler sadece Vercel sunucusunda tutulur)
+0. SUNUCU TABANLI OTURUM AYARI (Şifreler sadece Vercel sunucusunda tutulur)
        ========================================================================= */
     const SESSION_ROLE_KEY = "optibox_session_role";
 
     /* =========================================================================
-       1. MERKEZİ VERİ YAPISI (SITE_DATA) — Tüm Site Buradan Beslenir
+1. MERKEZİ VERİ YAPISI (SITE_DATA) — Tüm Site Buradan Beslenir
        ========================================================================= */
     const DEFAULT_SITE_DATA = {
+      logo: {
+        gorsel: "",       // Örn: "logo.png" veya "logo.svg"
+        yukseklik: 44,    // Header logo yüksekliği (px)
+        yaziGoster: true  // Logo yanında "OptiBox" metni görünsün mü?
+      },
       iletisim: {
         telefon: "0 (232) 000 00 00",
         whatsapp: "905320000000",
@@ -1080,7 +1113,7 @@
     const localImageMap = {};
 
     /* =========================================================================
-       2. YARDIMCI FONKSİYONLAR & GÖRSEL FALLBACK
+2. YARDIMCI FONKSİYONLAR & GÖRSEL FALLBACK
        ========================================================================= */
     function escapeHtml(str) {
       return String(str || "")
@@ -1149,7 +1182,7 @@
     }
 
     /* =========================================================================
-       3. CANLI ÇALIŞMA SAATİ VE TÜM BÖLÜMLERİN RENDER EDİLMESİ
+3. CANLI ÇALIŞMA SAATİ VE TÜM BÖLÜMLERİN RENDER EDİLMESİ
        ========================================================================= */
     function updateWorkingStatus() {
       const textEl = document.getElementById("status-text");
@@ -1183,6 +1216,43 @@
         }
       } catch (e) {
         textEl.textContent = "Hafta içi 09:00–18:30";
+      }
+    }
+
+    function renderLogo() {
+      const l = SITE_DATA.logo || DEFAULT_SITE_DATA.logo;
+      const headerImg = document.getElementById("header-logo-img");
+      const headerFallback = document.getElementById("header-logo-fallback");
+      const headerText = document.getElementById("header-logo-text");
+      const footerImg = document.getElementById("footer-logo-img");
+      const footerText = document.getElementById("footer-logo-text");
+
+      const showFallback = () => {
+        headerImg.classList.add("hidden");
+        headerFallback.classList.remove("hidden");
+        headerText.classList.remove("hidden");
+        footerImg.classList.add("hidden");
+        footerText.classList.remove("hidden");
+      };
+
+      if (l && l.gorsel && l.gorsel.trim()) {
+        const src = resolveImg(l.gorsel);
+        headerImg.src = src;
+        headerImg.style.height = `${Number(l.yukseklik) || 44}px`;
+        headerImg.onerror = showFallback;
+        headerImg.classList.remove("hidden");
+        headerFallback.classList.add("hidden");
+        headerText.classList.toggle("hidden", l.yaziGoster === false);
+
+        footerImg.src = src;
+        footerImg.onerror = () => {
+          footerImg.classList.add("hidden");
+          footerText.classList.remove("hidden");
+        };
+        footerImg.classList.remove("hidden");
+        footerText.classList.toggle("hidden", l.yaziGoster === false);
+      } else {
+        showFallback();
       }
     }
 
@@ -1476,6 +1546,7 @@
     }
 
     function renderAllPublicSections() {
+      renderLogo();
       renderContactAndFooter();
       renderHeroAndMarquee();
       renderProducts();
@@ -1487,7 +1558,7 @@
     }
 
     /* =========================================================================
-       4. ROL TABANLI GİZLİ YÖNETİM PANELİ (ADMIN + ALT KULLANICI)
+4. ROL TABANLI GİZLİ YÖNETİM PANELİ (ADMIN + ALT KULLANICI)
        ========================================================================= */
     const loginModal = document.getElementById("login-modal");
     const loginForm = document.getElementById("login-form");
@@ -1966,11 +2037,24 @@
       showToast("Yeni soru eklendi.");
     });
 
-    // 6. İletişim Sekmesi (Admin)
+    // 6. İletişim & Logo Sekmesi (Admin)
     function populateAdminContact() {
       document.querySelectorAll(".contact-live-input").forEach(inp => {
         inp.value = SITE_DATA.iletisim[inp.dataset.contactField] || "";
       });
+
+      const l = SITE_DATA.logo || (SITE_DATA.logo = { gorsel: "", yukseklik: 44, yaziGoster: true });
+      const gorselInp = document.getElementById("logo-gorsel-input");
+      const yukseklikInp = document.getElementById("logo-yukseklik-input");
+      const yaziInp = document.getElementById("logo-yazi-goster-input");
+
+      gorselInp.value = l.gorsel || "";
+      yukseklikInp.value = l.yukseklik || 44;
+      yaziInp.checked = l.yaziGoster !== false;
+
+      gorselInp.oninput = () => { SITE_DATA.logo.gorsel = gorselInp.value.trim(); renderLogo(); };
+      yukseklikInp.oninput = () => { SITE_DATA.logo.yukseklik = Number(yukseklikInp.value) || 44; renderLogo(); };
+      yaziInp.onchange = () => { SITE_DATA.logo.yaziGoster = yaziInp.checked; renderLogo(); };
     }
 
     document.querySelectorAll(".contact-live-input").forEach(inp => {
@@ -2021,7 +2105,7 @@
     document.getElementById("close-admin-btn").addEventListener("click", closeAdminDrawer);
 
     /* =========================================================================
-       5. GİZLİ TETİKLEYİCİLER & GENEL OLAY DİNLEYİCİLER
+5. GİZLİ TETİKLEYİCİLER & GENEL OLAY DİNLEYİCİLER
        ========================================================================= */
     function checkUrlForAdminTrigger() {
       const hasHash = window.location.hash.toLowerCase() === "#yonetim";
@@ -2097,7 +2181,7 @@
     }));
 
     /* =========================================================================
-       6. ANINDA BAŞLATMA VE ARKA PLANDA GÜVENLİ veri.json YÜKLEME
+6. ANINDA BAŞLATMA VE ARKA PLANDA GÜVENLİ veri.json YÜKLEME
        ========================================================================= */
     async function loadExternalVeriJson() {
       try {
