@@ -1,4 +1,9 @@
 {
+  "logo": {
+    "gorsel": "logo.jpeg",
+    "yukseklik": 44,
+    "yaziGoster": true
+  },
   "iletisim": {
     "telefon": "0 553 233 06 65",
     "whatsapp": "905532330665",
@@ -49,9 +54,7 @@
       "renk": "Zümrüt Yeşili",
       "olcu": "52 × 36 × 4.2 cm",
       "kapasite": "32 Gözlük (4 × 8 Bölme)",
-      "gorseller": [
-        "optibox (11).jpeg"
-      ],
+      "gorseller": ["optibox (11).jpeg"],
       "aciklama": "Derin zümrüt yeşili dış kaplaması ve çizilmez sıcak krem 32 gözlü iç bölmeleriyle optik mağaza sunumlarına lüks bir görünüm katar."
     },
     {
@@ -95,9 +98,7 @@
       "renk": "Espresso Kahve",
       "olcu": "50 × 35 × 4 cm",
       "kapasite": "28 Gözlük (4 × 7 Bölme)",
-      "gorseller": [
-        "optibox (14).jpeg"
-      ],
+      "gorseller": ["optibox (14).jpeg"],
       "aciklama": "Ağırbaşlı koyu espresso dış kaplama ve kontrast krem bölmelerle ahşap ağırlıklı mağaza dekorasyonlarına kusursuz uyum sağlar."
     },
     {
@@ -109,10 +110,7 @@
       "renk": "Antrasit & Beyaz",
       "olcu": "50 × 35 × 4 cm",
       "kapasite": "28 Gözlük (4 × 7 Bölme)",
-      "gorseller": [
-        "optibox (18).jpeg",
-        "optibox (19).jpeg"
-      ],
+      "gorseller": ["optibox (18).jpeg", "optibox (19).jpeg"],
       "aciklama": "Antrasit gri dış çerçevesi ve sıcak krem süet iç kaplamasıyla 16 çekmeceli dolaplarımız ve çekmece içleriyle birebir uyumludur."
     },
     {
@@ -140,10 +138,7 @@
       "renk": "Konyak Kahve",
       "olcu": "Özel Çoklu Dizilim",
       "kapasite": "Yüksek Stok Kapasitesi",
-      "gorseller": [
-        "optibox (13).jpeg",
-        "optibox (12).jpeg"
-      ],
+      "gorseller": ["optibox (13).jpeg", "optibox (12).jpeg"],
       "aciklama": "Yoğun çerçeve stoğu bulunan optik mağazaları için üst üste istiflenen çok sıralı konyak seri stok ve sunum seti."
     },
     {
@@ -155,10 +150,7 @@
       "renk": "Konyak Kahve",
       "olcu": "3 Sütunlu Modüler Blok",
       "kapasite": "84+ Gözlük / Kat",
-      "gorseller": [
-        "optibox (15).jpeg",
-        "optibox (12).jpeg"
-      ],
+      "gorseller": ["optibox (15).jpeg", "optibox (12).jpeg"],
       "aciklama": "Yeni mağaza açılışları ve tezgah arkası yenilemeleri için 3'lü blok halinde üretilen avantajlı teşhir paketi."
     }
   ],
