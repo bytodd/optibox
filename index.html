@@ -50,7 +50,6 @@
   </script>
 
   <style>
-    /* Genel Gövde ve Çapraz optibox.com.tr Filigran Deseni */
     body {
       background-color: #faf7f2;
       color: #2d3138;
@@ -65,13 +64,11 @@
       letter-spacing: -0.025em;
     }
 
-    /* Koyu Zümrüt & Espresso Alanlar İçin Açık Filigran */
     .bg-dark-watermark {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220' viewBox='0 0 360 220'%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' transform='rotate(-20 180 110)' fill='%23faf7f2' fill-opacity='0.048' font-family='Plus Jakarta Sans, sans-serif' font-weight='700' font-size='23' letter-spacing='5'%3Eoptibox.com.tr%3C/text%3E%3C/svg%3E");
       background-repeat: repeat;
     }
 
-    /* Kayan Şerit (Marquee) */
     @keyframes marqueeScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -85,13 +82,11 @@
       animation-play-state: paused;
     }
 
-    /* Özel Kaydırma Çubuğu */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #faf7f2; }
     ::-webkit-scrollbar-thumb { background: #cbbba7; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #145338; }
 
-    /* Yönetim Paneli Kayma Animasyonu */
     #admin-drawer {
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -102,7 +97,6 @@
       transform: translateX(0);
     }
 
-    /* Akordiyon SSS Geçişi */
     .faq-answer {
       transition: max-height 0.3s ease, opacity 0.3s ease;
     }
@@ -148,10 +142,7 @@
       <div class="flex items-center justify-between h-16 sm:h-20">
         <!-- Logo -->
         <a href="#" id="site-logo-link" class="flex items-center gap-3 group">
-          <!-- Özel Logo Görseli (logo tanımlandığında görünür) -->
           <img id="header-logo-img" src="" alt="OptiBox Logo" class="hidden w-auto object-contain transition-transform group-hover:scale-105" style="height: 44px;" />
-
-          <!-- Varsayılan SVG İkon (logo yoksa görünür) -->
           <div id="header-logo-fallback" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emeraldDeep to-emeraldRich text-cream flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="18" height="18" rx="3.5"></rect>
@@ -161,8 +152,6 @@
               <line x1="9.5" y1="6" x2="14.5" y2="6" stroke="#f59e0b" stroke-width="2.2"></line>
             </svg>
           </div>
-
-          <!-- Marka Metni (logoda yazı varsa panelden gizlenebilir) -->
           <div id="header-logo-text" class="flex flex-col">
             <span class="font-display font-extrabold text-xl tracking-tight leading-none text-emeraldDeep">OptiBox</span>
             <span class="text-[11px] font-semibold tracking-[0.14em] text-cognac mt-0.5">optibox.com.tr</span>
@@ -209,7 +198,6 @@
       <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-cognac/30 blur-3xl"></div>
       <div class="pointer-events-none absolute -bottom-24 right-0 w-[28rem] h-[28rem] rounded-full bg-amber-500/15 blur-3xl"></div>
 
-      <!-- Dev Filigran -->
       <div aria-hidden="true" class="pointer-events-none select-none absolute inset-x-0 bottom-1 flex justify-center overflow-hidden">
         <span class="font-display font-extrabold text-[15vw] lg:text-[11.5rem] leading-none tracking-tighter text-white/[0.045] whitespace-nowrap">
           optibox.com.tr
@@ -218,7 +206,6 @@
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <!-- Sol Metin -->
           <div class="lg:col-span-6 space-y-7">
             <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-cream">
               <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
@@ -240,11 +227,9 @@
               </a>
             </div>
 
-            <!-- Hızlı İstatistikler -->
             <div id="hero-stats" class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg"></div>
           </div>
 
-          <!-- Sağ Bento Vitrin -->
           <div class="lg:col-span-6">
             <div class="grid grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
               <div class="col-span-7 rounded-3xl bg-white p-3.5 shadow-luxury border border-white/40 flex flex-col justify-between">
@@ -303,20 +288,17 @@
             </p>
           </div>
 
-          <!-- Arama Kutusu -->
           <div class="w-full lg:w-72 relative">
             <i data-lucide="search" class="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2"></i>
             <input id="product-search" type="text" placeholder="Ürün, kod veya renk ara..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-creamLine text-sm text-anthracite focus:outline-none focus:border-emeraldDeep shadow-sm" />
           </div>
         </div>
 
-        <!-- Kategori Filtreleri -->
         <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
           <div id="catalog-filters" class="flex flex-wrap gap-2"></div>
           <span id="product-count" class="text-xs font-bold text-emeraldDeep bg-creamDark px-3.5 py-1.5 rounded-full">0 Ürün</span>
         </div>
 
-        <!-- Ürün Grid -->
         <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
       </div>
     </section>
@@ -359,7 +341,7 @@
       </div>
     </section>
 
-    <!-- ==================== 7. NEDEN OPTIBOX? (KURUMSAL & İSTATİSTİKLER) ==================== -->
+    <!-- ==================== 7. NEDEN OPTIBOX? ==================== -->
     <section id="neden-optibox" class="py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12">
@@ -367,10 +349,7 @@
           <h2 id="why-title" class="font-display text-3xl sm:text-4xl font-extrabold text-emeraldDeep mt-2"></h2>
         </div>
 
-        <!-- 4 İstatistik Bandı -->
         <div id="why-stats-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10"></div>
-
-        <!-- 4 Özellik Kartı -->
         <div id="why-features-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
       </div>
     </section>
@@ -392,7 +371,7 @@
       </div>
     </section>
 
-    <!-- ==================== 9. SIK SORULAN SORULAR (SSS) ==================== -->
+    <!-- ==================== 9. SIK SORULAN SORULAR ==================== -->
     <section id="sss" class="py-20">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
@@ -411,7 +390,6 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="bg-emeraldDeep text-cream rounded-[2.25rem] p-7 sm:p-12 shadow-luxury bg-dark-watermark overflow-hidden">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <!-- Sol İletişim Bilgileri -->
             <div class="lg:col-span-6 space-y-6">
               <div>
                 <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">İletişim & Sipariş</span>
@@ -466,7 +444,6 @@
               </div>
             </div>
 
-            <!-- Sağ Hızlı WhatsApp Teklif Formu -->
             <div class="lg:col-span-6 bg-white text-anthracite rounded-3xl p-6 sm:p-7 shadow-xl">
               <h3 class="font-display font-extrabold text-xl text-emeraldDeep">WhatsApp Hızlı Teklif Formu</h3>
               <p class="text-xs text-muted mt-1">Bilgilerinizi doldurun, mesajınız WhatsApp'ta otomatik hazır açılsın.</p>
@@ -598,18 +575,17 @@
       </div>
 
       <form id="login-form" class="p-6 space-y-5">
-        <!-- Rol Seçim Sekmeleri -->
         <div class="grid grid-cols-2 gap-2.5 p-1.5 rounded-2xl bg-cream border border-creamLine">
           <button type="button" id="role-btn-admin" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-emeraldDeep text-white shadow-sm transition-all">
             👑 Yönetici (Admin)
           </button>
           <button type="button" id="role-btn-editor" class="py-2.5 px-3 rounded-xl text-xs font-bold text-muted hover:text-anthracite transition-all">
-            📦 Alt Kullanıcı
+            📦 Editör (Ürünler)
           </button>
         </div>
 
         <p id="role-hint-text" class="text-xs text-muted bg-cream/80 border border-creamLine rounded-xl px-3.5 py-2.5">
-          <strong>Yönetici:</strong> Sitedeki tüm bölümleri (Ürünler, Hero, Renk Serileri, Galeri, Kurumsal, SSS, İletişim) düzenleyebilir.
+          <strong>Yönetici:</strong> Sitedeki tüm bölümleri (Ürünler, Hero, Renk Serileri, Galeri, Kurumsal, SSS, İletişim) düzenleyebilir ve canlıya kaydedebilir.
         </p>
 
         <div>
@@ -625,10 +601,7 @@
     </div>
   </div>
 
-  <!-- Gizli Yerel Fotoğraf Seçici (Yönetim Panelinden Tetiklenir) -->
-  <input id="local-img-picker" type="file" multiple accept="image/*" class="hidden" />
-
-  <!-- ==================== SAĞDAN AÇILAN ROL TABANLI YÖNETİM PANELİ ==================== -->
+  <!-- ==================== SAĞDAN AÇILAN ROL TABANLI CANLI YÖNETİM PANELİ ==================== -->
   <aside id="admin-drawer" class="drawer-closed fixed top-0 right-0 z-50 h-full w-full sm:w-[480px] bg-white shadow-2xl border-l border-creamLine flex flex-col">
     <!-- Panel Üst Bar -->
     <div class="px-5 py-4 bg-anthracite text-white flex items-center justify-between shrink-0">
@@ -636,19 +609,19 @@
         <div class="flex items-center gap-2">
           <span id="admin-role-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emeraldDeep text-cream">👑 Yönetici (Tam Yetki)</span>
         </div>
-        <div class="text-[11px] text-slate-300 mt-1.5">Değişiklikler sayfada anında önizlenir</div>
+        <div class="text-[11px] text-slate-300 mt-1.5">Görseller buluta yüklenir · Canlıya Kaydet ile anında yayınlanır</div>
       </div>
       <button id="close-admin-btn" type="button" aria-label="Paneli Kapat" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
     </div>
 
-    <!-- Alt Kullanıcı Bilgi Notu (Sadece Alt Kullanıcıda Görünür) -->
+    <!-- Editör Bilgi Notu -->
     <div id="editor-role-notice" class="hidden px-5 py-3 bg-amber-50 border-b border-amber-200 text-xs text-amber-900 font-medium shrink-0">
-      📦 Alt kullanıcı yetkisi ile giriş yaptınız. Sadece <strong>ürün ekleme, düzenleme ve silme</strong> işlemi yapabilirsiniz.
+      📦 Editör yetkisi ile giriş yaptınız. Yalnızca <strong>ürün ekleme, düzenleme, fotoğraf yükleme ve silme</strong> işlemi yapabilirsiniz.
     </div>
 
-    <!-- Yönetim Sekmeleri (Admin: 6 Sekme, Alt Kullanıcı: Sadece Ürünler) -->
+    <!-- Yönetim Sekmeleri -->
     <div id="admin-tabs-bar" class="flex items-center gap-1 overflow-x-auto px-3 py-2 bg-cream border-b border-creamLine shrink-0">
       <button type="button" data-admin-tab="urunler" class="admin-tab-btn px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-emeraldDeep text-white">Ürünler</button>
       <button type="button" data-admin-tab="hero" class="admin-tab-btn admin-only-tab px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap text-muted hover:bg-white">Hero & Şerit</button>
@@ -661,7 +634,7 @@
     <!-- Panel İçerik Alanı -->
     <div class="flex-1 overflow-y-auto p-5 space-y-5">
 
-      <!-- 1. SEKME: ÜRÜNLER (Admin + Alt Kullanıcı) -->
+      <!-- 1. SEKME: ÜRÜNLER (Admin + Editör) -->
       <div id="panel-tab-urunler" class="admin-tab-panel space-y-4">
         <button id="btn-add-product" type="button" class="w-full py-3 rounded-xl bg-cognac hover:bg-cognacBright text-white text-xs font-bold shadow-sm transition-colors">
           + Yeni Ürün Ekle
@@ -713,14 +686,21 @@
             </div>
           </div>
           <div>
-            <label class="block text-[10px] font-bold uppercase text-muted mb-1">Görsel Dosya Adları (Virgülle ayırın)</label>
-            <input id="p-gorseller" type="text" required placeholder="optibox (11).jpeg, optibox (12).jpeg" class="w-full px-3 py-2 rounded-lg bg-white border border-creamLine text-xs" />
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-[10px] font-bold uppercase text-muted">Ürün Görselleri (Canlı Yükle)</label>
+              <label class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emeraldDeep hover:bg-emeraldRich text-white text-[10px] font-bold transition-colors">
+                <span>📤 Fotoğraf Yükle</span>
+                <input id="p-gorsel-upload" type="file" accept="image/*" multiple class="hidden" />
+              </label>
+            </div>
+            <input id="p-gorseller" type="text" required placeholder="Fotoğraf yüklediğinizde linkler otomatik eklenir..." class="w-full px-3 py-2 rounded-lg bg-white border border-creamLine text-xs" />
+            <div id="p-gorsel-preview" class="flex flex-wrap gap-1.5 mt-2"></div>
           </div>
           <div>
             <label class="block text-[10px] font-bold uppercase text-muted mb-1">Açıklama</label>
             <textarea id="p-aciklama" rows="2" required class="w-full px-3 py-2 rounded-lg bg-white border border-creamLine text-xs resize-none"></textarea>
           </div>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldRich text-white text-xs font-bold">Ürünü Kaydet</button>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldRich text-white text-xs font-bold">Ürünü Listeye Ekle / Güncelle</button>
         </form>
 
         <div id="admin-products-list" class="space-y-2.5"></div>
@@ -798,11 +778,16 @@
         </div>
       </div>
 
-      <!-- 6. SEKME: İLETİŞİM (Sadece Admin) -->
+      <!-- 6. SEKME: İLETİŞİM & LOGO (Sadece Admin) -->
       <div id="panel-tab-iletisim" class="admin-tab-panel hidden space-y-3.5">
-        <!-- Logo Ayarları -->
         <div class="p-3.5 rounded-2xl bg-cream border border-creamLine space-y-3">
-          <div class="text-[11px] font-bold uppercase text-emeraldDeep">Site Logosu</div>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase text-emeraldDeep">Site Logosu</span>
+            <label class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emeraldDeep hover:bg-emeraldRich text-white text-[10px] font-bold transition-colors">
+              <span>📤 Logo Yükle</span>
+              <input id="logo-gorsel-upload" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
           <div>
             <label class="block text-[10px] font-bold uppercase text-muted mb-1">Logo Dosya Adı veya URL</label>
             <input id="logo-gorsel-input" type="text" placeholder="logo.png (boşsa varsayılan ikon görünür)" class="w-full px-3 py-2 rounded-xl bg-white border border-creamLine text-xs" />
@@ -857,10 +842,15 @@
 
     <!-- Panel Alt Araç Çubuğu -->
     <div class="p-4 bg-cream border-t border-creamLine space-y-2.5 shrink-0">
+      <button id="btn-save-live" type="button" class="w-full py-3.5 px-4 rounded-xl bg-emeraldDeep hover:bg-emeraldRich text-white font-display font-bold text-sm shadow-md flex items-center justify-center gap-2 transition-all">
+        <span>🚀</span>
+        <span>Değişiklikleri Canlıya Kaydet</span>
+      </button>
+
       <div class="grid grid-cols-2 gap-2">
-        <button id="btn-local-preview" type="button" class="py-2.5 px-3 rounded-xl bg-white hover:bg-creamDark border border-creamLine text-anthracite text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
-          <span>📸</span>
-          <span>Yerel Fotoğraf Önizle</span>
+        <button id="btn-download-json" type="button" class="py-2.5 px-3 rounded-xl bg-white hover:bg-creamDark border border-creamLine text-anthracite text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+          <span>💾</span>
+          <span>Yedek JSON İndir</span>
         </button>
         <button id="btn-logout" type="button" class="py-2.5 px-3 rounded-xl bg-white hover:bg-red-50 border border-creamLine hover:border-red-200 text-red-700 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
           <span>🔒</span>
@@ -868,13 +858,8 @@
         </button>
       </div>
 
-      <button id="btn-download-json" type="button" class="w-full py-3.5 px-4 rounded-xl bg-emeraldDeep hover:bg-emeraldRich text-white font-display font-bold text-sm shadow-md flex items-center justify-center gap-2 transition-all">
-        <span>💾</span>
-        <span>Kaydet ve veri.json İndir</span>
-      </button>
-
       <p class="text-[11px] text-muted text-center leading-snug">
-        İndirdiğiniz <strong>veri.json</strong> dosyasını GitHub deponuza yüklediğinizde tüm ziyaretçilerde kalıcı olur.
+        Yüklediğiniz görseller ve değişiklikler <strong>Canlıya Kaydet</strong> butonuna bastığınızda anında tüm ziyaretçilerde yayınlanır.
       </p>
     </div>
   </aside>
@@ -888,18 +873,19 @@
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
     /* =========================================================================
-0. SUNUCU TABANLI OTURUM AYARI (Şifreler sadece Vercel sunucusunda tutulur)
+       0. SUNUCU TABANLI OTURUM & TOKEN ANAHTARLARI
        ========================================================================= */
     const SESSION_ROLE_KEY = "optibox_session_role";
+    const SESSION_TOKEN_KEY = "optibox_session_token";
 
     /* =========================================================================
-1. MERKEZİ VERİ YAPISI (SITE_DATA) — Tüm Site Buradan Beslenir
+       1. MERKEZİ VERİ YAPISI (SITE_DATA)
        ========================================================================= */
     const DEFAULT_SITE_DATA = {
       logo: {
-        gorsel: "logo.jpeg",       // Örn: "logo.png" veya "logo.svg"
-        yukseklik: 44,    // Header logo yüksekliği (px)
-        yaziGoster: true  // Logo yanında "OptiBox" metni görünsün mü?
+        gorsel: "logo.jpeg",
+        yukseklik: 44,
+        yaziGoster: true
       },
       iletisim: {
         telefon: "0 (232) 000 00 00",
@@ -1111,18 +1097,16 @@
       ]
     };
 
-    // Uygulama Durumu (State)
     let SITE_DATA = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
     let activeCategory = "Tümü";
     let searchQuery = "";
     let activeColorIdx = 0;
     let lightboxIdx = 0;
-    let selectedLoginRole = "admin"; // "admin" veya "editor"
-    let currentRole = null;          // oturum açmış rol
-    const localImageMap = {};
+    let selectedLoginRole = "admin";
+    let currentRole = null;
 
     /* =========================================================================
-2. YARDIMCI FONKSİYONLAR & GÖRSEL FALLBACK
+       2. YARDIMCI FONKSİYONLAR & CANLI GÖRSEL YÜKLEME
        ========================================================================= */
     function escapeHtml(str) {
       return String(str || "")
@@ -1139,8 +1123,7 @@
 
     function resolveImg(filename) {
       if (!filename) return "";
-      const key = filename.trim().toLowerCase();
-      return localImageMap[key] || filename.trim();
+      return filename.trim();
     }
 
     function buildFallbackSvg(filename) {
@@ -1181,7 +1164,7 @@
       document.getElementById("toast-text").textContent = msg;
       t.classList.remove("opacity-0", "-translate-y-3");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add("opacity-0", "-translate-y-3"), 3000);
+      toastTimer = setTimeout(() => t.classList.add("opacity-0", "-translate-y-3"), 3200);
     }
 
     function refreshIcons() {
@@ -1190,8 +1173,57 @@
       }
     }
 
+    async function compressImageToDataUrl(file, maxWidth = 1600, quality = 0.84) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const reader = new FileReader();
+        reader.onload = (e) => { img.src = e.target.result; };
+        reader.onerror = reject;
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const isPng = file.type === "image/png";
+          resolve(canvas.toDataURL(isPng ? "image/png" : "image/jpeg", quality));
+        };
+        img.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadImageLive(file) {
+      const token = sessionStorage.getItem(SESSION_TOKEN_KEY);
+      if (!token) throw new Error("Oturum bulunamadı, lütfen tekrar giriş yapın.");
+
+      const dataUrl = await compressImageToDataUrl(file);
+      const ext = file.type === "image/png" ? ".png" : ".jpg";
+      const res = await fetch("/api/yukle", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          dosyaAdi: file.name.replace(/\.[^.]+$/, "") + ext,
+          dataUrl
+        })
+      });
+
+      const json = await res.json();
+      if (!res.ok || !json.ok) throw new Error(json.mesaj || "Görsel yüklenemedi.");
+      return json.url;
+    }
+
     /* =========================================================================
-3. CANLI ÇALIŞMA SAATİ VE TÜM BÖLÜMLERİN RENDER EDİLMESİ
+       3. CANLI ÇALIŞMA SAATİ VE TÜM BÖLÜMLERİN RENDER EDİLMESİ
        ========================================================================= */
     function updateWorkingStatus() {
       const textEl = document.getElementById("status-text");
@@ -1199,10 +1231,10 @@
       const coreEl = document.getElementById("status-core");
       try {
         const now = new Date();
-        const day = now.getDay(); // 0 Pazar, 1-5 Hafta içi, 6 Cumartesi
+        const day = now.getDay();
         const mins = now.getHours() * 60 + now.getMinutes();
-        const isWeekdayOpen = day >= 1 && day <= 5 && mins >= 540 && mins < 1110; // 09:00 - 18:30
-        const isSatOpen = day === 6 && mins >= 540 && mins < 840; // 09:00 - 14:00
+        const isWeekdayOpen = day >= 1 && day <= 5 && mins >= 540 && mins < 1110;
+        const isSatOpen = day === 6 && mins >= 540 && mins < 840;
 
         if (isWeekdayOpen) {
           textEl.textContent = "Şu an açık · 18:30'a kadar";
@@ -1567,7 +1599,7 @@
     }
 
     /* =========================================================================
-4. ROL TABANLI GİZLİ YÖNETİM PANELİ (ADMIN + ALT KULLANICI)
+       4. ROL TABANLI GİZLİ YÖNETİM PANELİ (ADMIN + EDİTÖR)
        ========================================================================= */
     const loginModal = document.getElementById("login-modal");
     const loginForm = document.getElementById("login-form");
@@ -1585,11 +1617,11 @@
       if (role === "admin") {
         roleBtnAdmin.className = "py-2.5 px-3 rounded-xl text-xs font-bold bg-emeraldDeep text-white shadow-sm transition-all";
         roleBtnEditor.className = "py-2.5 px-3 rounded-xl text-xs font-bold text-muted hover:text-anthracite transition-all";
-        roleHintText.innerHTML = "<strong>Yönetici:</strong> Sitedeki tüm bölümleri (Ürünler, Hero, Renk Serileri, Galeri, Kurumsal, SSS, İletişim) düzenleyebilir.";
+        roleHintText.innerHTML = "<strong>Yönetici:</strong> Sitedeki tüm bölümleri (Ürünler, Hero, Renk Serileri, Galeri, Kurumsal, SSS, İletişim) düzenleyebilir ve canlıya kaydedebilir.";
       } else {
         roleBtnEditor.className = "py-2.5 px-3 rounded-xl text-xs font-bold bg-cognac text-white shadow-sm transition-all";
         roleBtnAdmin.className = "py-2.5 px-3 rounded-xl text-xs font-bold text-muted hover:text-anthracite transition-all";
-        roleHintText.innerHTML = "<strong>Alt Kullanıcı:</strong> Sadece Ürünler sekmesine erişebilir; ürün ekleme, düzenleme ve silme yapabilir.";
+        roleHintText.innerHTML = "<strong>Editör:</strong> Sadece Ürünler sekmesine erişebilir; ürün ekleme, düzenleme, canlı fotoğraf yükleme ve silme yapabilir.";
       }
       loginInput.focus();
     }
@@ -1600,7 +1632,8 @@
     function getSavedRole() {
       try {
         const r = sessionStorage.getItem(SESSION_ROLE_KEY);
-        return (r === "admin" || r === "editor") ? r : null;
+        const t = sessionStorage.getItem(SESSION_TOKEN_KEY);
+        return ((r === "admin" || r === "editor") && t) ? r : null;
       } catch (e) {
         return null;
       }
@@ -1642,15 +1675,14 @@
         });
 
         let sonuc = {};
-        try {
-          sonuc = await res.json();
-        } catch (parseErr) {
-          sonuc = {};
-        }
+        try { sonuc = await res.json(); } catch (parseErr) { sonuc = {}; }
 
-        if (res.ok && sonuc.ok) {
+        if (res.ok && sonuc.ok && sonuc.token) {
           currentRole = sonuc.rol || rol;
-          try { sessionStorage.setItem(SESSION_ROLE_KEY, currentRole); } catch (err) {}
+          try {
+            sessionStorage.setItem(SESSION_ROLE_KEY, currentRole);
+            sessionStorage.setItem(SESSION_TOKEN_KEY, sonuc.token);
+          } catch (err) {}
           closeLoginModal();
           openAdminDrawer();
           showToast(currentRole === "admin" ? "👑 Yönetici olarak giriş yapıldı." : "📦 Ürün Editörü olarak giriş yapıldı.");
@@ -1659,10 +1691,10 @@
           loginError.classList.remove("hidden");
           loginInput.select();
         } else if (res.status === 404) {
-          loginError.textContent = "Sunucu doğrulama adresi (/api/giris) bulunamadı. GitHub'da api/giris.js dosyasının yüklü olduğundan emin olun.";
+          loginError.textContent = "Sunucu doğrulama adresi (/api/giris) bulunamadı.";
           loginError.classList.remove("hidden");
         } else {
-          loginError.textContent = sonuc.mesaj || "Sunucu doğrulama hatası oluştu. Vercel Environment Variables ayarlarını kontrol edin.";
+          loginError.textContent = sonuc.mesaj || "Sunucu doğrulama hatası oluştu.";
           loginError.classList.remove("hidden");
         }
       } catch (err) {
@@ -1678,7 +1710,6 @@
     loginModal.addEventListener("click", (e) => { if (e.target.id === "login-modal") closeLoginModal(); });
 
     function switchAdminTab(tabName) {
-      // Alt kullanıcı sadece "urunler" sekmesine girebilir
       if (currentRole !== "admin" && tabName !== "urunler") {
         tabName = "urunler";
       }
@@ -1741,6 +1772,39 @@
     // 1. Ürünler Sekmesi
     const formProduct = document.getElementById("form-product");
 
+    function updateProductImagePreview() {
+      const val = document.getElementById("p-gorseller").value;
+      const list = val.split(",").map(s => s.trim()).filter(Boolean);
+      document.getElementById("p-gorsel-preview").innerHTML = list.map(u => `
+        <img src="${escapeHtml(u)}" class="w-12 h-12 rounded-lg object-cover border border-creamLine bg-white" onerror="this.style.display='none'" />
+      `).join("");
+    }
+
+    document.getElementById("p-gorseller").addEventListener("input", updateProductImagePreview);
+
+    document.getElementById("p-gorsel-upload").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const inputEl = document.getElementById("p-gorseller");
+      showToast(`${files.length} fotoğraf buluta yükleniyor...`);
+
+      try {
+        const uploadedUrls = [];
+        for (const file of files) {
+          const url = await uploadImageLive(file);
+          uploadedUrls.push(url);
+        }
+        const mevcut = inputEl.value.split(",").map(s => s.trim()).filter(Boolean);
+        inputEl.value = [...mevcut, ...uploadedUrls].join(", ");
+        updateProductImagePreview();
+        showToast("Fotoğraflar canlı olarak yüklendi!");
+      } catch (err) {
+        showToast("Hata: " + err.message);
+      } finally {
+        e.target.value = "";
+      }
+    });
+
     function renderAdminProducts() {
       const container = document.getElementById("admin-products-list");
       container.innerHTML = (SITE_DATA.urunler || []).map(u => `
@@ -1774,6 +1838,7 @@
           document.getElementById("p-kapasite").value = u.kapasite || "";
           document.getElementById("p-gorseller").value = (u.gorseller || []).join(", ");
           document.getElementById("p-aciklama").value = u.aciklama || "";
+          updateProductImagePreview();
           formProduct.classList.remove("hidden");
           formProduct.scrollIntoView({ behavior: "smooth", block: "nearest" });
         });
@@ -1784,7 +1849,7 @@
           SITE_DATA.urunler = SITE_DATA.urunler.filter(x => String(x.id) !== btn.dataset.delP);
           renderProducts();
           renderAdminProducts();
-          showToast("Ürün silindi.");
+          showToast("Ürün listeden silindi. Yayınlamak için Canlıya Kaydet'e basın.");
         });
       });
     }
@@ -1792,6 +1857,7 @@
     document.getElementById("btn-add-product").addEventListener("click", () => {
       formProduct.reset();
       document.getElementById("p-id").value = "";
+      document.getElementById("p-gorsel-preview").innerHTML = "";
       document.getElementById("form-product-title").textContent = "Yeni Ürün Ekle";
       formProduct.classList.remove("hidden");
     });
@@ -1824,10 +1890,10 @@
       if (idVal) {
         const idx = SITE_DATA.urunler.findIndex(x => String(x.id) === idVal);
         if (idx > -1) SITE_DATA.urunler[idx] = obj;
-        showToast("Ürün güncellendi.");
+        showToast("Ürün güncellendi. Yayınlamak için Canlıya Kaydet'e basın.");
       } else {
         SITE_DATA.urunler.unshift(obj);
-        showToast("Yeni ürün eklendi.");
+        showToast("Yeni ürün eklendi. Yayınlamak için Canlıya Kaydet'e basın.");
       }
 
       formProduct.classList.add("hidden");
@@ -1880,14 +1946,20 @@
         <div class="p-3.5 rounded-2xl bg-cream border border-creamLine space-y-2">
           <div class="flex items-center justify-between">
             <span class="font-display font-bold text-xs text-emeraldDeep">${escapeHtml(c.ad)}</span>
-            <button type="button" data-del-color="${i}" class="text-[11px] font-bold text-red-600 hover:underline">Sil</button>
+            <div class="flex items-center gap-2">
+              <label class="cursor-pointer px-2 py-0.5 rounded-md bg-emeraldDeep text-white text-[10px] font-bold">
+                📤 Yükle
+                <input type="file" accept="image/*" data-c-upload="${i}" class="c-upload-inp hidden" />
+              </label>
+              <button type="button" data-del-color="${i}" class="text-[11px] font-bold text-red-600 hover:underline">Sil</button>
+            </div>
           </div>
           <div class="grid grid-cols-3 gap-2">
             <input type="text" data-c-idx="${i}" data-c-f="ad" value="${escapeHtml(c.ad)}" placeholder="Seri Adı" class="col-span-2 c-inp px-2.5 py-1.5 rounded-lg bg-white border border-creamLine text-xs" />
             <input type="color" data-c-idx="${i}" data-c-f="hex" value="${escapeHtml(c.hex || "#145338")}" class="c-inp w-full h-8 rounded-lg border border-creamLine cursor-pointer" />
           </div>
           <input type="text" data-c-idx="${i}" data-c-f="altBaslik" value="${escapeHtml(c.altBaslik)}" placeholder="Alt Başlık" class="c-inp w-full px-2.5 py-1.5 rounded-lg bg-white border border-creamLine text-xs" />
-          <input type="text" data-c-idx="${i}" data-c-f="gorsel" value="${escapeHtml(c.gorsel)}" placeholder="Görsel (optibox (11).jpeg)" class="c-inp w-full px-2.5 py-1.5 rounded-lg bg-white border border-creamLine text-xs" />
+          <input type="text" data-c-idx="${i}" data-c-f="gorsel" value="${escapeHtml(c.gorsel)}" placeholder="Görsel URL" class="c-inp w-full px-2.5 py-1.5 rounded-lg bg-white border border-creamLine text-xs" />
           <textarea data-c-idx="${i}" data-c-f="aciklama" rows="2" class="c-inp w-full px-2.5 py-1.5 rounded-lg bg-white border border-creamLine text-xs resize-none">${escapeHtml(c.aciklama)}</textarea>
         </div>
       `).join("");
@@ -1896,6 +1968,24 @@
         inp.addEventListener("input", () => {
           SITE_DATA.renkSerileri[Number(inp.dataset.cIdx)][inp.dataset.cF] = inp.value;
           renderColorSeries();
+        });
+      });
+
+      wrap.querySelectorAll(".c-upload-inp").forEach(inp => {
+        inp.addEventListener("change", async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const idx = Number(inp.dataset.cUpload);
+          showToast("Renk serisi görseli yükleniyor...");
+          try {
+            const url = await uploadImageLive(file);
+            SITE_DATA.renkSerileri[idx].gorsel = url;
+            renderColorSeries();
+            renderAdminColors();
+            showToast("Görsel yüklendi!");
+          } catch (err) {
+            showToast("Hata: " + err.message);
+          }
         });
       });
 
@@ -1933,9 +2023,15 @@
         <div class="p-3 rounded-2xl bg-cream border border-creamLine space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold text-emeraldDeep">#${i + 1} Galeri Öğesi</span>
-            <button type="button" data-del-gal="${i}" class="text-[11px] font-bold text-red-600 hover:underline">Sil</button>
+            <div class="flex items-center gap-2">
+              <label class="cursor-pointer px-2 py-0.5 rounded-md bg-emeraldDeep text-white text-[10px] font-bold">
+                📤 Yükle
+                <input type="file" accept="image/*" data-g-upload="${i}" class="g-upload-inp hidden" />
+              </label>
+              <button type="button" data-del-gal="${i}" class="text-[11px] font-bold text-red-600 hover:underline">Sil</button>
+            </div>
           </div>
-          <input type="text" data-g-idx="${i}" data-g-f="gorsel" value="${escapeHtml(g.gorsel)}" placeholder="optibox (11).jpeg" class="g-inp w-full px-2.5 py-1.5 rounded-lg bg-white border border-creamLine text-xs" />
+          <input type="text" data-g-idx="${i}" data-g-f="gorsel" value="${escapeHtml(g.gorsel)}" placeholder="Görsel URL" class="g-inp w-full px-2.5 py-1.5 rounded-lg bg-white border border-creamLine text-xs" />
           <div class="grid grid-cols-2 gap-2">
             <input type="text" data-g-idx="${i}" data-g-f="baslik" value="${escapeHtml(g.baslik)}" placeholder="Başlık" class="g-inp px-2.5 py-1.5 rounded-lg bg-white border border-creamLine text-xs" />
             <input type="text" data-g-idx="${i}" data-g-f="kategori" value="${escapeHtml(g.kategori)}" placeholder="Kategori" class="g-inp px-2.5 py-1.5 rounded-lg bg-white border border-creamLine text-xs" />
@@ -1947,6 +2043,24 @@
         inp.addEventListener("input", () => {
           SITE_DATA.galeri[Number(inp.dataset.gIdx)][inp.dataset.gF] = inp.value;
           renderGallery();
+        });
+      });
+
+      wrap.querySelectorAll(".g-upload-inp").forEach(inp => {
+        inp.addEventListener("change", async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const idx = Number(inp.dataset.gUpload);
+          showToast("Galeri fotoğrafı yükleniyor...");
+          try {
+            const url = await uploadImageLive(file);
+            SITE_DATA.galeri[idx].gorsel = url;
+            renderGallery();
+            renderAdminGallery();
+            showToast("Fotoğraf yüklendi!");
+          } catch (err) {
+            showToast("Hata: " + err.message);
+          }
         });
       });
 
@@ -2066,6 +2180,23 @@
       yaziInp.onchange = () => { SITE_DATA.logo.yaziGoster = yaziInp.checked; renderLogo(); };
     }
 
+    document.getElementById("logo-gorsel-upload").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      showToast("Logo buluta yükleniyor...");
+      try {
+        const url = await uploadImageLive(file);
+        SITE_DATA.logo.gorsel = url;
+        document.getElementById("logo-gorsel-input").value = url;
+        renderLogo();
+        showToast("Logo yüklendi!");
+      } catch (err) {
+        showToast("Hata: " + err.message);
+      } finally {
+        e.target.value = "";
+      }
+    });
+
     document.querySelectorAll(".contact-live-input").forEach(inp => {
       inp.addEventListener("input", () => {
         SITE_DATA.iletisim[inp.dataset.contactField] = inp.value;
@@ -2074,17 +2205,42 @@
       });
     });
 
-    /* ---------- PANEL ALT BUTONLARI (YEREL FOTOĞRAF, JSON İNDİR, ÇIKIŞ) ---------- */
-    const localPicker = document.getElementById("local-img-picker");
-    document.getElementById("btn-local-preview").addEventListener("click", () => localPicker.click());
-    localPicker.addEventListener("change", (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-      files.forEach(file => {
-        localImageMap[file.name.trim().toLowerCase()] = URL.createObjectURL(file);
-      });
-      renderAllPublicSections();
-      showToast(`${files.length} yerel fotoğraf canlı önizlemeye yüklendi.`);
+    /* ---------- PANEL ALT BUTONLARI (CANLIYA KAYDET, YEDEK JSON, ÇIKIŞ) ---------- */
+    document.getElementById("btn-save-live").addEventListener("click", async () => {
+      const token = sessionStorage.getItem(SESSION_TOKEN_KEY);
+      if (!token) {
+        showToast("Oturum süresi dolmuş, lütfen tekrar giriş yapın.");
+        return;
+      }
+
+      const btn = document.getElementById("btn-save-live");
+      const oldHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span><span>Canlıya Kaydediliyor...</span>`;
+
+      try {
+        const payload = currentRole === "editor" ? { urunler: SITE_DATA.urunler } : SITE_DATA;
+        const res = await fetch("/api/veri", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const sonuc = await res.json();
+        if (res.ok && sonuc.ok) {
+          showToast("✅ Değişiklikler anında canlıya yayınlandı!");
+        } else {
+          showToast("Hata: " + (sonuc.mesaj || "Kaydedilemedi."));
+        }
+      } catch (err) {
+        showToast("Sunucuya bağlanılamadı.");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = oldHtml;
+      }
     });
 
     document.getElementById("btn-download-json").addEventListener("click", () => {
@@ -2098,12 +2254,15 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast("veri.json indirildi! GitHub deponuza yükleyebilirsiniz.");
+      showToast("Yedek veri.json indirildi.");
     });
 
     document.getElementById("btn-logout").addEventListener("click", () => {
       currentRole = null;
-      try { sessionStorage.removeItem(SESSION_ROLE_KEY); } catch (err) {}
+      try {
+        sessionStorage.removeItem(SESSION_ROLE_KEY);
+        sessionStorage.removeItem(SESSION_TOKEN_KEY);
+      } catch (err) {}
       closeAdminDrawer();
       if (window.location.hash.toLowerCase() === "#yonetim" || window.location.search.toLowerCase().includes("yonetim")) {
         history.replaceState(null, "", window.location.pathname);
@@ -2114,7 +2273,7 @@
     document.getElementById("close-admin-btn").addEventListener("click", closeAdminDrawer);
 
     /* =========================================================================
-5. GİZLİ TETİKLEYİCİLER & GENEL OLAY DİNLEYİCİLER
+       5. GİZLİ TETİKLEYİCİLER & GENEL OLAY DİNLEYİCİLER
        ========================================================================= */
     function checkUrlForAdminTrigger() {
       const hasHash = window.location.hash.toLowerCase() === "#yonetim";
@@ -2144,7 +2303,6 @@
       }
     });
 
-    // Footer Telif Yazısına 3 Saniyede 5 Tıklama (Mobil Giriş)
     let footerClicks = 0;
     let footerTimer = null;
     document.getElementById("footer-secret-trigger").addEventListener("click", () => {
@@ -2158,7 +2316,6 @@
       }
     });
 
-    // Arama, Teklif Formu, Modal, Lightbox, Mobil Menü
     document.getElementById("product-search").addEventListener("input", (e) => {
       searchQuery = e.target.value;
       renderProducts();
@@ -2190,9 +2347,21 @@
     }));
 
     /* =========================================================================
-6. ANINDA BAŞLATMA VE ARKA PLANDA GÜVENLİ veri.json YÜKLEME
+       6. ANINDA BAŞLATMA VE CANLI VERİ YÜKLEME (/api/veri -> veri.json)
        ========================================================================= */
     async function loadExternalVeriJson() {
+      try {
+        const res = await fetch("/api/veri?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+          const sonuc = await res.json();
+          if (sonuc && !sonuc.empty && sonuc.data) {
+            SITE_DATA = Object.assign({}, DEFAULT_SITE_DATA, sonuc.data);
+            renderAllPublicSections();
+            return;
+          }
+        }
+      } catch (err) {}
+
       try {
         const res = await fetch("veri.json?t=" + Date.now(), { cache: "no-store" });
         if (res.ok) {
@@ -2202,9 +2371,7 @@
             renderAllPublicSections();
           }
         }
-      } catch (err) {
-        // veri.json henüz yoksa varsayılan verilerle sessizce devam et
-      }
+      } catch (err) {}
     }
 
     window.addEventListener("DOMContentLoaded", () => {
