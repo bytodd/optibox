@@ -1,5 +1,4 @@
 const crypto = require("crypto");
-const { put } = require("@vercel/blob");
 
 function verifyToken(authHeader) {
   if (!authHeader || !authHeader.startsWith("Bearer ")) return null;
@@ -31,7 +30,9 @@ module.exports = async function handler(req, res) {
   }
 
   try {
+    const { put } = await import("@vercel/blob");
     const { dosyaAdi, dataUrl } = req.body || {};
+
     if (!dataUrl || typeof dataUrl !== "string" || !dataUrl.startsWith("data:image/")) {
       return res.status(400).json({ ok: false, mesaj: "Geçerli bir görsel verisi gönderilmedi." });
     }
@@ -53,6 +54,6 @@ module.exports = async function handler(req, res) {
 
     return res.status(200).json({ ok: true, url: blob.url });
   } catch (err) {
-    return res.status(500).json({ ok: false, mesaj: "Görsel yüklenemedi.", detay: err.message });
+    return res.status(500).json({ ok: false, mesaj: "Görsel yüklenemedi: " + (err.message || "Bilinmeyen hata") });
   }
 };
