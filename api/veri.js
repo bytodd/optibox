@@ -1,5 +1,4 @@
 const crypto = require("crypto");
-const { put, list } = require("@vercel/blob");
 
 const DATA_FILENAME = "optibox-veri.json";
 
@@ -23,6 +22,7 @@ function verifyToken(authHeader) {
 }
 
 async function readCurrentBlobData() {
+  const { list } = await import("@vercel/blob");
   const { blobs } = await list({ prefix: DATA_FILENAME });
   const target = blobs.find((b) => b.pathname === DATA_FILENAME) || blobs[0];
   if (!target) return null;
@@ -40,7 +40,7 @@ module.exports = async function handler(req, res) {
       if (!data) return res.status(200).json({ empty: true });
       return res.status(200).json({ empty: false, data });
     } catch (err) {
-      return res.status(500).json({ ok: false, mesaj: "Veri okunamadı.", detay: err.message });
+      return res.status(500).json({ ok: false, mesaj: "Veri okunamadı: " + (err.message || "") });
     }
   }
 
@@ -51,6 +51,7 @@ module.exports = async function handler(req, res) {
     }
 
     try {
+      const { put } = await import("@vercel/blob");
       const incoming = req.body;
       if (!incoming || typeof incoming !== "object") {
         return res.status(400).json({ ok: false, mesaj: "Geçersiz veri formatı." });
@@ -75,7 +76,7 @@ module.exports = async function handler(req, res) {
 
       return res.status(200).json({ ok: true, rol, mesaj: "Değişiklikler canlıya kaydedildi." });
     } catch (err) {
-      return res.status(500).json({ ok: false, mesaj: "Kayıt sırasında hata oluştu.", detay: err.message });
+      return res.status(500).json({ ok: false, mesaj: "Kayıt sırasında hata oluştu: " + (err.message || "") });
     }
   }
 
